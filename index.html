@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merge Sort Step-by-Step</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  #input-section {
+    width: 90%;
+    max-width: 1000px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+  }
+
+  #number-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 15px;
+  }
+
+  #number-input:focus {
+    border-color: #2196F3;
+    outline: none;
+  }
+
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  button {
+    padding: 10px 20px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+  }
+
+  button:hover {
+    background: #0b7dda;
+  }
+
+  button.secondary {
+    background: #6c757d;
+  }
+
+  button.secondary:hover {
+    background: #5a6268;
+  }
+
+  #controls {
+    width: 90%;
+    max-width: 1000px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+  }
+
+  label {
+    font-weight: bold;
+    color: #333;
+  }
+
+  #speed {
+    width: 200px;
+  }
+
+  #visualization {
+    width: 90%;
+    max-width: 1000px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    min-height: 600px;
+  }
+
+  /* Step visualization styles */
+  .step-row {
+    display: flex;
+    align-items: flex-start;
+    margin: 15px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    min-height: 60px;
+  }
+
+  .step-number {
+    min-width: 40px;
+    height: 40px;
+    background: #2196F3;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 20px;
+    font-size: 18px;
+  }
+
+  .step-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .step-description {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .arrays-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .array-box {
+    display: flex;
+    border: 2px solid #4CAF50;
+    padding: 10px;
+    border-radius: 4px;
+    background: white;
+    min-width: 200px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .array-element {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 2px;
+    font-weight: bold;
+    background: #e3f2fd;
+    font-size: 16px;
+  }
+
+  .split-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-left: 20px;
+  }
+
+  .split-row .array-box {
+    border-color: #2196F3;
+  }
+
+  .current-step {
+    background: #e8f5e9;
+    border-left: 4px solid #4CAF50;
+  }
+
+  .merge-row {
+    background: #e3f2fd;
+  }
+
+  .complete {
+    background: #c8e6c9;
+  }
+
+  .status {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+    display: none;
+  }
+
+  .status.show {
+    display: block;
+  }
+
+  #step-counter {
+    margin-left: auto;
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+  }
+
+  .level-indicator {
+    display: inline-block;
+    background: #6c757d;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-left: 10px;
+  }
+
+  .step-title {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+  }
+
+  .merge-process {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 20px;
+    margin-top: 5px;
+  }
+
+  .arrow {
+    font-size: 20px;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<h1>Merge Sort Step-by-Step Visualization</h1>
+
+<div id="input-section">
+  <label for="number-input">Enter numbers separated by spaces:</label>
+  <input type="text" id="number-input" value="7 3 2 16 24 4 11 9" placeholder="Example: 7 3 2 16 24 4 11 9">
+  
+  <div class="button-group">
+    <button onclick="useExample()">Load Example</button>
+    <button onclick="generateRandom()">Generate Random (8)</button>
+    <button onclick="clearInput()" class="secondary">Clear</button>
+    <button onclick="startVisualization()" style="background: #4CAF50;">Start Visualization</button>
+  </div>
+</div>
+
+<div id="controls">
+  <div class="controls-row">
+    <button onclick="pauseResume()" id="pause-btn">Pause</button>
+    <button onclick="resetVisualization()" class="secondary">Reset</button>
+    
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <label>Speed:</label>
+      <input type="range" id="speed" min="100" max="3000" value="1500">
+      <span id="speed-value">1500ms</span>
+    </div>
+    
+    <div id="step-counter">Current Step: 0/0</div>
+  </div>
+</div>
+
+<div id="status" class="status"></div>
+
+<div id="visualization">
+  <!-- Steps will be generated here -->
+</div>
+
+<script>
+let numbers = [];
+let steps = [];
+let currentStep = 0;
+let speed = 1500;
+let isPlaying = false;
+let playInterval = null;
+
+// Initialize with example
+window.onload = function() {
+  useExample();
+  
+  // Set up speed control
+  const speedSlider = document.getElementById('speed');
+  const speedValue = document.getElementById('speed-value');
+  
+  speedSlider.addEventListener('input', function() {
+    speed = parseInt(this.value);
+    speedValue.textContent = speed + 'ms';
+    
+    if (isPlaying) {
+      clearInterval(playInterval);
+      playInterval = setInterval(nextStep, speed);
+    }
+  });
+};
+
+function useExample() {
+  document.getElementById('number-input').value = "7 3 2 16 24 4 11 9";
+}
+
+function generateRandom() {
+  const randomNumbers = [];
+  for (let i = 0; i < 8; i++) {
+    randomNumbers.push(Math.floor(Math.random() * 50) + 1);
+  }
+  document.getElementById('number-input').value = randomNumbers.join(' ');
+}
+
+function clearInput() {
+  document.getElementById('number-input').value = '';
+  resetVisualization();
+}
+
+function showStatus(message) {
+  const status = document.getElementById('status');
+  status.textContent = message;
+  status.classList.add('show');
+  
+  setTimeout(() => {
+    status.classList.remove('show');
+  }, 3000);
+}
+
+// Merge sort algorithm that records all steps
+function mergeSort(arr, level = 0, path = '') {
+  if (arr.length <= 1) {
+    return arr;
+  }
+  
+  const mid = Math.floor(arr.length / 2);
+  const left = arr.slice(0, mid);
+  const right = arr.slice(mid);
+  
+  // Record split step
+  steps.push({
+    type: 'split',
+    level: level,
+    left: [...left],
+    right: [...right],
+    fullArray: [...arr],
+    path: path,
+    description: `Split array into two halves`
+  });
+  
+  // Recursively sort both halves
+  const sortedLeft = mergeSort(left, level + 1, path + 'L');
+  const sortedRight = mergeSort(right, level + 1, path + 'R');
+  
+  // Record before merge
+  steps.push({
+    type: 'before-merge',
+    level: level,
+    left: [...sortedLeft],
+    right: [...sortedRight],
+    path: path,
+    description: `Ready to merge sorted halves`
+  });
+  
+  // Merge the sorted halves
+  const result = merge(sortedLeft, sortedRight, level, path);
+  
+  // Record after merge
+  steps.push({
+    type: 'after-merge',
+    level: level,
+    result: [...result],
+    path: path,
+    description: `Merged into sorted array`
+  });
+  
+  return result;
+}
+
+function merge(left, right, level, path) {
+  let result = [];
+  let i = 0, j = 0;
+  
+  while (i < left.length && j < right.length) {
+    if (left[i] <= right[j]) {
+      result.push(left[i]);
+      i++;
+    } else {
+      result.push(right[j]);
+      j++;
+    }
+    
+    // Record merge progress
+    steps.push({
+      type: 'merge-progress',
+      level: level,
+      result: [...result],
+      leftRemaining: left.slice(i),
+      rightRemaining: right.slice(j),
+      path: path,
+      description: `Merging elements...`
+    });
+  }
+  
+  while (i < left.length) {
+    result.push(left[i]);
+    i++;
+  }
+  
+  while (j < right.length) {
+    result.push(right[j]);
+    j++;
+  }
+  
+  return result;
+}
+
+function startVisualization() {
+  const input = document.getElementById('number-input').value.trim();
+  
+  if (!input) {
+    showStatus("Please enter some numbers");
+    return;
+  }
+  
+  // Parse numbers
+  numbers = input.split(/\s+/).map(num => parseFloat(num)).filter(num => !isNaN(num));
+  
+  if (numbers.length === 0) {
+    showStatus("No valid numbers found");
+    return;
+  }
+  
+  // Reset
+  resetVisualization();
+  
+  // Generate steps
+  steps = [];
+  
+  // Add initial step
+  steps.push({
+    type: 'initial',
+    array: [...numbers],
+    stepNumber: 1,
+    description: 'Initial array'
+  });
+  
+  // Perform merge sort
+  const sorted = mergeSort([...numbers]);
+  
+  // Add final step
+  steps.push({
+    type: 'final',
+    array: sorted,
+    stepNumber: steps.length + 1,
+    description: 'Final sorted array'
+  });
+  
+  // Number all steps
+  steps.forEach((step, index) => {
+    step.stepNumber = index + 1;
+  });
+  
+  // Render all steps initially (hidden)
+  renderAllSteps();
+  
+  // Start playing
+  currentStep = 0;
+  updateStepCounter();
+  play();
+}
+
+function renderAllSteps() {
+  const container = document.getElementById('visualization');
+  container.innerHTML = '';
+  
+  // Create a placeholder for each step (initially hidden)
+  steps.forEach((step, index) => {
+    const stepDiv = document.createElement('div');
+    stepDiv.className = 'step-row';
+    stepDiv.id = `step-${index + 1}`;
+    stepDiv.style.opacity = '0.3';
+    
+    const stepNumber = document.createElement('div');
+    stepNumber.className = 'step-number';
+    stepNumber.textContent = step.stepNumber;
+    
+    const stepContent = document.createElement('div');
+    stepContent.className = 'step-content';
+    
+    const description = document.createElement('div');
+    description.className = 'step-description';
+    description.textContent = step.description;
+    if (step.level !== undefined) {
+      description.innerHTML += ` <span class="level-indicator">Level ${step.level + 1}</span>`;
+    }
+    
+    stepContent.appendChild(description);
+    
+    // Create array visualization based on step type
+    const arraysContainer = document.createElement('div');
+    arraysContainer.className = 'arrays-container';
+    
+    switch(step.type) {
+      case 'initial':
+      case 'final':
+        arraysContainer.appendChild(createArrayBox(step.array));
+        break;
+        
+      case 'split':
+        arraysContainer.appendChild(createArrayBox(step.fullArray));
+        const splitDiv = document.createElement('div');
+        splitDiv.className = 'split-row';
+        splitDiv.appendChild(createArrayBox(step.left, 'Left'));
+        splitDiv.appendChild(createArrayBox(step.right, 'Right'));
+        arraysContainer.appendChild(splitDiv);
+        break;
+        
+      case 'before-merge':
+        const beforeMergeDiv = document.createElement('div');
+        beforeMergeDiv.className = 'merge-process';
+        beforeMergeDiv.appendChild(createArrayBox(step.left, 'Left'));
+        beforeMergeDiv.appendChild(document.createTextNode('+'));
+        beforeMergeDiv.appendChild(createArrayBox(step.right, 'Right'));
+        arraysContainer.appendChild(beforeMergeDiv);
+        break;
+        
+      case 'merge-progress':
+        const mergeProgressDiv = document.createElement('div');
+        mergeProgressDiv.className = 'merge-process';
+        mergeProgressDiv.appendChild(createArrayBox(step.result, 'Result'));
+        if (step.leftRemaining.length > 0) {
+          mergeProgressDiv.appendChild(document.createTextNode('+'));
+          mergeProgressDiv.appendChild(createArrayBox(step.leftRemaining, 'Left remaining'));
+        }
+        if (step.rightRemaining.length > 0) {
+          mergeProgressDiv.appendChild(document.createTextNode('+'));
+          mergeProgressDiv.appendChild(createArrayBox(step.rightRemaining, 'Right remaining'));
+        }
+        arraysContainer.appendChild(mergeProgressDiv);
+        break;
+        
+      case 'after-merge':
+        arraysContainer.appendChild(createArrayBox(step.result, 'Merged result'));
+        break;
+    }
+    
+    stepContent.appendChild(arraysContainer);
+    stepDiv.appendChild(stepNumber);
+    stepDiv.appendChild(stepContent);
+    container.appendChild(stepDiv);
+  });
+}
+
+function createArrayBox(elements, label = '') {
+  const container = document.createElement('div');
+  
+  if (label) {
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'step-title';
+    labelDiv.textContent = label;
+    container.appendChild(labelDiv);
+  }
+  
+  const arrayBox = document.createElement('div');
+  arrayBox.className = 'array-box';
+  
+  elements.forEach(num => {
+    const elem = document.createElement('div');
+    elem.className = 'array-element';
+    elem.textContent = num;
+    arrayBox.appendChild(elem);
+  });
+  
+  container.appendChild(arrayBox);
+  return container;
+}
+
+function nextStep() {
+  if (currentStep < steps.length) {
+    // Highlight current step
+    const currentStepElement = document.getElementById(`step-${currentStep + 1}`);
+    if (currentStepElement) {
+      currentStepElement.style.opacity = '1';
+      currentStepElement.classList.add('current-step');
+      currentStepElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    
+    currentStep++;
+    updateStepCounter();
+    
+    if (currentStep === steps.length) {
+      // All steps completed
+      pause();
+      showStatus("Visualization completed!");
+    }
+  }
+}
+
+function updateStepCounter() {
+  document.getElementById('step-counter').textContent = 
+    `Current Step: ${currentStep}/${steps.length}`;
+}
+
+function play() {
+  if (isPlaying) return;
+  
+  isPlaying = true;
+  document.getElementById('pause-btn').textContent = 'Pause';
+  
+  // First step immediately
+  if (currentStep === 0) {
+    nextStep();
+  }
+  
+  playInterval = setInterval(() => {
+    if (currentStep < steps.length) {
+      nextStep();
+    } else {
+      pause();
+    }
+  }, speed);
+}
+
+function pause() {
+  isPlaying = false;
+  document.getElementById('pause-btn').textContent = 'Resume';
+  clearInterval(playInterval);
+  playInterval = null;
+}
+
+function pauseResume() {
+  if (isPlaying) {
+    pause();
+  } else {
+    play();
+  }
+}
+
+function resetVisualization() {
+  pause();
+  currentStep = 0;
+  steps = [];
+  document.getElementById('visualization').innerHTML = '';
+  document.getElementById('step-counter').textContent = 'Current Step: 0/0';
+}
+</script>
+</body>
+</html>
